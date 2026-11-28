@@ -68,6 +68,6 @@ Price aur quantity ka rishta **sab products par ek jaisa nahi hai**. Kuch produc
 - Price aur quantity ka rishta causation nahi hai.
 
 ## Next steps
-- Har product ke liye correlation (price vs quantity) nikalna.
-- Power BI dashboard banana.
-- Bulk orders ko alag karke dobara dekhna.
+- Power BI dashboard banana (alag `powerbi/` folder mein).
+- Bulk orders ko alag karke dobara correlation dekhna.
+- Cards jaise product types ke liye category-level analysis karna.
