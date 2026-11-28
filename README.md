@@ -45,6 +45,19 @@ Sabhi queries: `sql/product_analysis.sql`
 4. **Mixed pattern:** JUMBO BAG RED RETROSPOT, WHITE HANGING HEART, POPCORN HOLDER.
 5. **Koi saaf pattern nahi:** PACK OF 72 RETRO SPOT CAKE CASES.
 
+
+6. **Correlation (price vs quantity), product-wise:** 500+ lines wale products mein se top 20 sabse negative correlation wale products mein -0.35 se -0.70 tak ka rishta mila. Matlab in products mein price badhne par quantity girti hai. StockCode `21498` mein sabse mazboot rishta hai (-0.70).
+   - DOT (postage) ko hataya, kyunki uski quantity hamesha 1 hai aur correlation nikal hi nahi sakta.
+
+   - Top negative products ke naam: RED SPOTS WRAP (21498), ROBOT BIRTHDAY CARD (22037), VINTAGE KID DOLLY CARD (21508), PENNY FARTHING BIRTHDAY CARD (22028), COWBOYS AND INDIANS BIRTHDAY CARD (21509), SLEEPING CAT ERASERS (16237), GIN & TONIC DIET GREETING CARD (21519), HANGING HEART+MIRROR (22227), RECORD FRAME 7" (22041), ELEPHANT BIRTHDAY CARD (21507), WOODEN TREE CHRISTMAS (22579), GLASS BEURRE DISH (21658), CARD BILLBOARD FONT (22983), BIG DOUGHNUT FRIDGE MAGNETS (21700), FANNY'S REST STOP METAL SIGN (82599), 10 COLOUR SPACEBOY PEN (22418), PINK BABY BUNTING (22668), ZINC WILLIE WINKIE CANDLE STICK (84832), TEA PARTY BIRTHDAY CARD (22027).
+   - Top 19 mein se 8 greeting cards hain. Product type (cards, chhote gift items) ka asar dikhta hai.
+   - Ye sirf top 20 (sabse negative) products ka result hai. Poore set ka distribution (kitne positive, kitne negative) abhi nahi dekha gaya.
+
+
+   - **Positive side (query 11):** sabse zyada positive correlation sirf 0.26 hai (CHARLOTTE BAG SUKI DESIGN). Is side par bags, baskets, hot water bottles hain, lekin rishta bahut kamzor hai. Zyadatar products 0 ke aas-paas hain. Cards yahan nahi hain.
+   - **Conclusion:** price-sensitivity (negative correlation) zyada tar cards aur chhote gift items mein dikhti hai. Positive side ka rishta kamzor hai, isliye "price badhne par quantity badhti hai" ka koi strong pattern nahi mila.
+   - **Limitation:** ASSORTED COLOUR BIRD ORNAMENT (84879) poore data mein lagbhag 0 correlation (-0.04) dikhata hai, jabki price-wise analysis mein price-sensitive tha. Correlation bulk orders aur alag-alag price levels ko mix kar deta hai, isliye ek number poori kahani nahi batata.
+
 ## Niskarsh (conclusion)
 Price aur quantity ka rishta **sab products par ek jaisa nahi hai**. Kuch products price ke prati sensitive hain, kuch nahi. Product type aur bulk buyers bhi asar daalte hain. Isliye sab products par ek hi rule lagana galat hoga.
 
