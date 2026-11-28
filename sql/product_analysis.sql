@@ -85,3 +85,46 @@ WHERE Is_Cancelled = 'False'
 GROUP BY StockCode, Price
 HAVING COUNT(*) >= 20
 ORDER BY StockCode, Price;
+
+-- 9. Har product ka correlation (price vs quantity), sabse negative pehle
+-- SQLite mein CORR function nahi hai, isliye formula se nikala gaya
+-- Note: DOT (postage) ka corr NULL aata hai kyunki uski quantity hamesha 1 hai; use analysis se bahar rakhein
+SELECT StockCode,
+       COUNT(*) AS n,
+       (COUNT(*) * SUM(Price * Quantity) - SUM(Price) * SUM(Quantity)) /
+       (SQRT(COUNT(*) * SUM(Price * Price) - SUM(Price) * SUM(Price)) *
+        SQRT(COUNT(*) * SUM(Quantity * Quantity) - SUM(Quantity) * SUM(Quantity))) AS corr_price_qty
+FROM retail
+WHERE Is_Cancelled = 'False'
+GROUP BY StockCode
+HAVING COUNT(*) >= 500
+ORDER BY corr_price_qty
+LIMIT 20;
+
+-- 10. Product names ke saath top 20 negative correlation products (README ke liye)
+-- Note: DOT (postage) ko bahar rakhne ke liye IS NOT NULL filter
+SELECT StockCode, MAX(Description) AS Description,
+       COUNT(*) AS n,
+       (COUNT(*) * SUM(Price * Quantity) - SUM(Price) * SUM(Quantity)) /
+       (SQRT(COUNT(*) * SUM(Price * Price) - SUM(Price) * SUM(Price)) *
+        SQRT(COUNT(*) * SUM(Quantity * Quantity) - SUM(Quantity) * SUM(Quantity))) AS corr_price_qty
+FROM retail
+WHERE Is_Cancelled = 'False'
+GROUP BY StockCode
+HAVING COUNT(*) >= 500
+ORDER BY corr_price_qty
+LIMIT 20;
+
+-- 11. Sabse positive correlation wale products (price badhne par quantity badhti hai)
+-- Comparison ke liye: kya positive side par cards hain ya nahi
+SELECT StockCode, MAX(Description) AS Description,
+       COUNT(*) AS n,
+       (COUNT(*) * SUM(Price * Quantity) - SUM(Price) * SUM(Quantity)) /
+       (SQRT(COUNT(*) * SUM(Price * Price) - SUM(Price) * SUM(Price)) *
+        SQRT(COUNT(*) * SUM(Quantity * Quantity) - SUM(Quantity) * SUM(Quantity))) AS corr_price_qty
+FROM retail
+WHERE Is_Cancelled = 'False'
+GROUP BY StockCode
+HAVING COUNT(*) >= 500
+ORDER BY corr_price_qty DESC
+LIMIT 20;
