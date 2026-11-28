@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+# Large local datasets and generated database files
+data/*.csv
+data/*.db
