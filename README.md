@@ -58,6 +58,17 @@ Sabhi queries: `sql/product_analysis.sql`
    - **Conclusion:** price-sensitivity (negative correlation) zyada tar cards aur chhote gift items mein dikhti hai. Positive side ka rishta kamzor hai, isliye "price badhne par quantity badhti hai" ka koi strong pattern nahi mila.
    - **Limitation:** ASSORTED COLOUR BIRD ORNAMENT (84879) poore data mein lagbhag 0 correlation (-0.04) dikhata hai, jabki price-wise analysis mein price-sensitive tha. Correlation bulk orders aur alag-alag price levels ko mix kar deta hai, isliye ek number poori kahani nahi batata.
 
+
+## Power BI dashboard
+File: `powerbi/Project1_Retail_Dashboard.pbix` (screenshot: `powerbi/dashboard.png`)
+
+- **Total Sale:** 20,972,594.57 (~20.97M), cancellations hataye gaye
+- **Total Quantity:** 11,420,305 (~11.42M)
+- **Non-cancelled rows:** 1,041,670
+- **Bar chart:** Total Sale by product (top 10). Sabse upar REGENCY CAKESTAND 3 TIER, DOTCOM POSTAGE, WHITE HANGING HEART.
+- **Scatter chart:** Price vs Quantity (per product, log scale). DOT, POST, M, C2, D, BANK CHARGES scatter se bahar rakhe gaye, kyunki ye product nahi, charges hain. Cards mein ye codes shamil hain.
+- **Slicers:** `Is_Cancelled` (False), Country, Year/Month
+
 ## Niskarsh (conclusion)
 Price aur quantity ka rishta **sab products par ek jaisa nahi hai**. Kuch products price ke prati sensitive hain, kuch nahi. Product type aur bulk buyers bhi asar daalte hain. Isliye sab products par ek hi rule lagana galat hoga.
 
